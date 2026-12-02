@@ -1,6 +1,7 @@
 import { Link, useOutletContext } from 'react-router-dom';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { ChevronRight, Plus, Trash2 } from 'lucide-react';
@@ -33,7 +34,7 @@ type ShellContext = { startNew: () => void; newPending: boolean };
 function formatDuration(
   startedAt: string,
   endedAt: string,
-  t: (key: string, opts?: Record<string, unknown>) => string,
+  t: TFunction,
 ): string {
   const ms = new Date(endedAt).getTime() - new Date(startedAt).getTime();
   if (ms <= 0) return '';
